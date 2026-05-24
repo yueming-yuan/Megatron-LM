@@ -953,6 +953,10 @@ class DSAIndexer(MegatronModule):
             topk_fn = indexer_replay_manager.get_topk_fn(_original_topk, return_probs=False)
             topk_indices = topk_fn(index_scores, self.index_topk)
 
+            from miles.utils.debug_utils import replay_audit
+
+            replay_audit.dump_current_replay_topk(kind="indexer", manager=indexer_replay_manager)
+
         return index_scores, topk_indices
 
     def forward(

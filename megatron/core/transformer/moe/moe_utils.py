@@ -743,6 +743,10 @@ def topk_routing_with_score_function(
     else:
         raise ValueError(f"Invalid score_function: {score_function}")
 
+    from miles.utils.debug_utils import replay_audit
+
+    replay_audit.dump_current_replay_topk(kind="routing", manager=routing_replay_manager)
+
     if scaling_factor:
         probs = probs * scaling_factor
 
